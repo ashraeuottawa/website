@@ -1,28 +1,38 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ASHRAE uOttawa Student Branch | Section étudiante ASHRAE uOttawa</title>
-  <meta name="description" content="Official website of the ASHRAE University of Ottawa Student Branch — connecting engineering students with HVAC&R industry leaders, mechanical plant tours, and the ASHRAE Ottawa Valley Chapter." />
+  <meta name="description" content="Official website of the ASHRAE uOttawa Student Branch at the University of Ottawa, affiliated with the ASHRAE Ottawa Valley Chapter." />
+  <meta name="theme-color" content="#06539A" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='50%25'%3E%3Cstop offset='0%25' stop-color='%2306539A'/%3E%3Cstop offset='65%25' stop-color='%2303A9E6'/%3E%3Cstop offset='100%25' stop-color='%2387C44D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='12' fill='%23ffffff'/%3E%3Cpolygon points='32,10 51,21 51,43 32,54 13,43 13,21' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Ctext x='32' y='38' font-family='system-ui,sans-serif' font-size='18' font-weight='800' fill='%2306539A' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-white: #FFFFFF;
-      --bg-stone: #F7F6F2;
-      --bg-stone-dark: #EFECE6;
-      --ink-primary: #18181B;
-      --ink-secondary: #52525B;
-      --ink-muted: #71717A;
-      --border-stone: #E5E2DC;
-      --garnet: #8F001A;
-      --garnet-hover: #6E0014;
-      --garnet-tint: #FDF2F4;
-      --garnet-border: #F5C2CB;
-      --serif: 'Source Serif 4', Georgia, serif;
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      /* Logo-derived brand colors */
+      --brand-blue: #06539A;
+      --brand-blue-dark: #043F75;
+      --brand-blue-tint: #EFF6FC;
+      --brand-cyan: #03A9E6;
+      --brand-green: #87C44D;
+      --brand-green-dark: #4A8518;
+      --brand-gradient: linear-gradient(90deg, #06539A 0%, #03A9E6 65%, #87C44D 100%);
+
+      /* Clean editorial neutrals */
+      --bg: #ffffff;
+      --surface: #f6f8fa;
+      --surface-alt: #eef2f6;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     * {
@@ -31,1028 +41,217 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 82px;
+    }
+
     body {
-      font-family: var(--sans);
-      color: var(--ink-primary);
-      background-color: var(--bg-white);
-      line-height: 1.6;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 16px;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .serif {
-      font-family: var(--serif);
-      letter-spacing: -0.02em;
-      line-height: 1.18;
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
     }
 
     a {
       color: inherit;
-      text-decoration: none;
     }
 
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 24px;
+    :focus-visible {
+      outline: 2px solid var(--brand-blue);
+      outline-offset: 3px;
+      border-radius: 3px;
     }
 
-    /* Header & Navigation */
+    /* ========================================================================
+       HEADER & LOGO LOCKUP
+       ======================================================================== */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-stone);
+      background-color: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .nav-inner {
+    header::before {
+      content: "";
+      display: block;
+      height: 3px;
+      width: 100%;
+      background: var(--brand-gradient);
+    }
+
+    .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
-      gap: 16px;
+      height: 74px;
+      gap: 1.5rem;
     }
 
-    .brand-lockup {
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      height: 46px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-right {
       display: flex;
       align-items: center;
-      gap: 14px;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title {
-      font-family: var(--serif);
-      font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--ink-primary);
-      line-height: 1.1;
-    }
-
-    .brand-sub {
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      letter-spacing: 0.02em;
+      gap: 1.75rem;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
       font-size: 0.9rem;
       font-weight: 500;
       color: var(--ink-secondary);
+      transition: color 0.15s ease;
     }
 
     .nav-links a:hover {
-      color: var(--garnet);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .lang-toggle {
-      display: inline-flex;
-      border: 1px solid var(--border-stone);
-      border-radius: 6px;
-      overflow: hidden;
-      background: var(--bg-stone);
+      color: var(--brand-blue);
     }
 
     .lang-btn {
-      border: none;
-      background: transparent;
-      padding: 6px 11px;
-      font-family: var(--sans);
-      font-size: 0.78rem;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--brand-blue);
+      font-family: inherit;
+      font-size: 0.8rem;
       font-weight: 600;
-      color: var(--ink-secondary);
+      padding: 0.36rem 0.78rem;
+      border-radius: 5px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .lang-btn.active {
-      background: var(--garnet);
-      color: #FFFFFF;
+    .lang-btn:hover {
+      background-color: var(--brand-blue-tint);
+      border-color: var(--brand-blue);
     }
 
-    /* Buttons */
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      width: 38px;
+      height: 36px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    /* ========================================================================
+       BUTTONS
+       ======================================================================== */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 6px;
       font-size: 0.92rem;
       font-weight: 600;
-      transition: all 0.18s ease;
+      padding: 0.76rem 1.45rem;
+      border-radius: 6px;
+      text-decoration: none;
       cursor: pointer;
-      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .btn-primary {
-      background: var(--garnet);
-      color: #FFFFFF;
+      background-color: var(--brand-blue);
+      color: #ffffff;
+      border: 1px solid var(--brand-blue);
     }
 
     .btn-primary:hover {
-      background: var(--garnet-hover);
+      background-color: var(--brand-blue-dark);
+      border-color: var(--brand-blue-dark);
     }
 
     .btn-outline {
-      background: var(--bg-white);
-      color: var(--ink-primary);
-      border-color: var(--border-stone);
+      background-color: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
     }
 
     .btn-outline:hover {
-      border-color: var(--garnet);
-      color: var(--garnet);
+      background-color: var(--surface);
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
     }
 
-    /* Eyebrow Tags */
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--garnet);
-      margin-bottom: 14px;
-    }
-
-    .eyebrow::before {
-      content: "";
-      display: inline-block;
-      width: 18px;
-      height: 2px;
-      background: var(--garnet);
-    }
-
-    /* Hero Section */
+    /* ========================================================================
+       HERO WITH UOTTAWA CAMPUS PHOTO
+       ======================================================================== */
     .hero {
-      background: var(--bg-stone);
-      border-bottom: 1px solid var(--border-stone);
-      padding: 72px 0 80px;
+      padding: 4.5rem 0 4.5rem;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 48px;
+      grid-template-columns: 1fr 1.06fr;
+      gap: 3.5rem;
       align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+      margin-bottom: 0.9rem;
+    }
+
+    .kicker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--brand-green);
+      display: inline-block;
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 3.8vw, 3.25rem);
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 3.8vw, 2.95rem);
       font-weight: 700;
-      color: var(--ink-primary);
-      margin-bottom: 20px;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
     }
 
     .hero p {
-      font-size: 1.06rem;
+      font-size: 1.04rem;
       color: var(--ink-secondary);
-      margin-bottom: 30px;
-      max-width: 560px;
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 36px;
-    }
-
-    .hero-meta {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border-stone);
-    }
-
-    .meta-item strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .meta-item span {
-      font-size: 0.8rem;
-      color: var(--ink-secondary);
-    }
-
-    .hero-media {
-      position: relative;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border-stone);
-      background: var(--bg-stone-dark);
-      box-shadow: 0 18px 40px rgba(24, 24, 27, 0.08);
-    }
-
-    .hero-media img {
-      width: 100%;
-      height: 410px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .media-caption {
-      padding: 12px 16px;
-      background: var(--bg-white);
-      border-top: 1px solid var(--border-stone);
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Sections */
-    section {
-      padding: 80px 0;
-    }
-
-    section.alt-bg {
-      background: var(--bg-stone);
-      border-top: 1px solid var(--border-stone);
-      border-bottom: 1px solid var(--border-stone);
-    }
-
-    .section-header {
-      max-width: 680px;
-      margin-bottom: 48px;
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.8rem, 3vw, 2.45rem);
-      margin-bottom: 14px;
-    }
-
-    .section-header p {
-      font-size: 1.02rem;
-      color: var(--ink-secondary);
-    }
-
-    /* Programs Grid */
-    .programs-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-
-    .card {
-      background: var(--bg-white);
-      border: 1px solid var(--border-stone);
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 30px rgba(24, 24, 27, 0.06);
-    }
-
-    .card-img {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      background: var(--bg-stone-dark);
-      border-bottom: 1px solid var(--border-stone);
-    }
-
-    .card-body {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .card-tag {
-      font-size: 0.73rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--garnet);
-      margin-bottom: 8px;
-    }
-
-    .card-body h3 {
-      font-size: 1.32rem;
-      margin-bottom: 10px;
-    }
-
-    .card-body p {
-      font-size: 0.93rem;
-      color: var(--ink-secondary);
-      margin-bottom: 20px;
-      flex: 1;
-    }
-
-    .card-link {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--garnet);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .card-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Annual Plan */
-    .plan-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .plan-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border-stone);
-      border-top: 3px solid var(--garnet);
-      border-radius: 8px;
-      padding: 26px;
-    }
-
-    .plan-term {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--garnet);
-      margin-bottom: 6px;
-    }
-
-    .plan-card h3 {
-      font-size: 1.28rem;
-      margin-bottom: 14px;
-    }
-
-    .plan-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.92rem;
-      color: var(--ink-secondary);
-    }
-
-    .plan-list li {
-      padding-left: 16px;
-      position: relative;
-    }
-
-    .plan-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--garnet);
-      font-weight: 700;
-    }
-
-    /* Ottawa Valley Chapter Banner */
-    .chapter-box {
-      background: var(--bg-white);
-      border: 1px solid var(--border-stone);
-      border-radius: 10px;
-      padding: 40px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .chapter-box h2 {
-      font-size: 1.95rem;
-      margin-bottom: 14px;
-    }
-
-    .chapter-box p {
-      color: var(--ink-secondary);
-      margin-bottom: 22px;
-      font-size: 0.98rem;
-    }
-
-    .chapter-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .chapter-highlights {
-      background: var(--bg-stone);
-      border: 1px solid var(--border-stone);
-      border-radius: 8px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .highlight-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-stone);
-      font-size: 0.9rem;
-    }
-
-    .highlight-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .highlight-row span {
-      color: var(--ink-secondary);
-    }
-
-    .highlight-row strong {
-      color: var(--ink-primary);
-      font-weight: 600;
-    }
-
-    /* Executive Team */
-    .exec-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-    }
-
-    .exec-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border-stone);
-      border-radius: 8px;
-      padding: 22px;
-    }
-
-    .exec-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--garnet-tint);
-      border: 1px solid var(--garnet-border);
-      color: var(--garnet);
-      font-family: var(--serif);
-      font-weight: 700;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-
-    .exec-role {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--garnet);
-      margin-bottom: 4px;
-    }
-
-    .exec-name {
-      font-family: var(--serif);
-      font-size: 1.18rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .exec-desc {
-      font-size: 0.85rem;
-      color: var(--ink-secondary);
-    }
-
-    /* FAQ Accordion */
-    .faq-list {
-      max-width: 820px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    details.faq-item {
-      background: var(--bg-white);
-      border: 1px solid var(--border-stone);
-      border-radius: 8px;
-      padding: 20px 24px;
-    }
-
-    details.faq-item summary {
-      font-family: var(--serif);
-      font-size: 1.12rem;
-      font-weight: 600;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    details.faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.faq-item summary::after {
-      content: "+";
-      font-family: var(--sans);
-      font-size: 1.35rem;
-      font-weight: 400;
-      color: var(--garnet);
-    }
-
-    details.faq-item[open] summary::after {
-      content: "−";
-    }
-
-    details.faq-item p {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-stone);
-      font-size: 0.94rem;
-      color: var(--ink-secondary);
-    }
-
-    /* Contact Section */
-    .contact-panel {
-      background: var(--bg-stone);
-      border: 1px solid var(--border-stone);
-      border-radius: 10px;
-      padding: 44px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .contact-copy {
-      max-width: 560px;
-    }
-
-    .contact-copy h2 {
-      font-size: 2rem;
-      margin-bottom: 12px;
-    }
-
-    .contact-copy p {
-      color: var(--ink-secondary);
-      font-size: 0.98rem;
-    }
-
-    .contact-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-width: 260px;
-    }
-
-    .social-row {
-      display: flex;
-      gap: 10px;
-    }
-
-    .social-row a {
-      flex: 1;
-      text-align: center;
-      padding: 10px 14px;
-      border: 1px solid var(--border-stone);
-      border-radius: 6px;
-      background: var(--bg-white);
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--ink-primary);
-    }
-
-    .social-row a:hover {
-      border-color: var(--garnet);
-      color: var(--garnet);
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border-stone);
-      padding: 40px 0;
-      font-size: 0.84rem;
-      color: var(--ink-muted);
-    }
-
-    .footer-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .footer-credits {
-      max-width: 640px;
-      font-size: 0.78rem;
-      line-height: 1.55;
-    }
-
-    @media (max-width: 920px) {
-      .hero-grid,
-      .programs-grid,
-      .plan-grid,
-      .chapter-box {
-        grid-template-columns: 1fr;
-      }
-      .nav-links {
-        display: none;
-      }
-      .hero-media img {
-        height: 300px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Navigation -->
-  <header>
-    <div class="container nav-inner">
-      <a href="#" class="brand-lockup" aria-label="ASHRAE uOttawa Home">
-        <!-- High-resolution custom horizontal SVG lockup -->
-        <svg width="42" height="42" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
-          <rect width="44" height="44" rx="8" fill="#8F001A"/>
-          <path d="M12 31L22 12L32 31H27.4L25.2 26.6H18.8L16.6 31H12ZM20.3 23.2H23.7L22 19.6L20.3 23.2Z" fill="#FFFFFF"/>
-          <rect x="11" y="34" width="22" height="2" rx="1" fill="#F5C2CB"/>
-        </svg>
-        <div class="brand-text">
-          <span class="brand-title">ASHRAE uOttawa</span>
-          <span class="brand-sub" data-en="University of Ottawa Student Branch" data-fr="Section étudiante de l'Université d'Ottawa">University of Ottawa Student Branch</span>
-        </div>
-      </a>
-
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#programs" data-en="Programs" data-fr="Programmes">Programs</a>
-        <a href="#annual-plan" data-en="Annual Plan" data-fr="Plan annuel">Annual Plan</a>
-        <a href="#chapter" data-en="Ottawa Valley Chapter" data-fr="Chapitre Vallée de l'Outaouais">Ottawa Valley Chapter</a>
-        <a href="#team" data-en="Executive Team" data-fr="Équipe exécutive">Executive Team</a>
-        <a href="#faq" data-en="FAQ" data-fr="FAQ">FAQ</a>
-        <a href="#contact" data-en="Contact" data-fr="Contact">Contact</a>
-      </nav>
-
-      <div class="nav-actions">
-        <div class="lang-toggle" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-          <button type="button" class="lang-btn" id="btn-fr" onclick="setLang('fr')">FR</button>
-        </div>
-        <a href="mailto:ashraeuottawa@gmail.com?subject=ASHRAE%20uOttawa%20Student%20Branch%20Inquiry" class="btn btn-primary" style="padding: 8px 15px; font-size: 0.84rem;" data-en="Join Branch" data-fr="Rejoindre">Join Branch</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow" data-en="Founding 2026–2027 Cohort • Ottawa, ON" data-fr="Cohorte fondatrice 2026–2027 • Ottawa, ON">Founding 2026–2027 Cohort • Ottawa, ON</div>
-        <h1 data-en="Building systems, thermal engineering, and industry careers at uOttawa." data-fr="Systèmes du bâtiment, génie thermique et carrières industrielles à l'uOttawa.">Building systems, thermal engineering, and industry careers at uOttawa.</h1>
-        <p data-en="The ASHRAE University of Ottawa Student Branch connects undergraduate and graduate engineering students with mechanical plant tours, HVAC&amp;R design workshops, and practicing engineers across the National Capital Region." data-fr="La section étudiante ASHRAE de l'Université d'Ottawa relie les étudiants en génie aux visites d'installations mécaniques, aux ateliers de conception CVAC&amp;R et aux ingénieurs de la région de la capitale nationale.">The ASHRAE University of Ottawa Student Branch connects undergraduate and graduate engineering students with mechanical plant tours, HVAC&amp;R design workshops, and practicing engineers across the National Capital Region.</p>
-        <div class="hero-cta">
-          <a href="mailto:ashraeuottawa@gmail.com?subject=ASHRAE%20uOttawa%20Membership%20Inquiry" class="btn btn-primary" data-en="Email to Get Involved" data-fr="Écrire pour s'impliquer">Email to Get Involved</a>
-          <a href="#programs" class="btn btn-outline" data-en="Explore Programs" data-fr="Explorer les programmes">Explore Programs</a>
-        </div>
-
-        <div class="hero-meta">
-          <div class="meta-item">
-            <strong>$0 CAD</strong>
-            <span data-en="OVC Student Membership" data-fr="Adhésion étudiante OVC">OVC Student Membership</span>
-          </div>
-          <div class="meta-item">
-            <strong>500+</strong>
-            <span data-en="Local Ottawa ASHRAE Peers" data-fr="Membres ASHRAE à Ottawa">Local Ottawa ASHRAE Peers</span>
-          </div>
-          <div class="meta-item">
-            <strong>SITE / CBY</strong>
-            <span data-en="uOttawa Engineering Campus" data-fr="Campus génie uOttawa">uOttawa Engineering Campus</span>
-          </div>
-        </div>
-      </div>
-
-      <figure class="hero-media">
-        <img
-          src="https://commons.wikimedia.org/wiki/Special:FilePath/UOttawa-SITE_Building.jpg?width=1400"
-          alt="School of Information Technology and Engineering (SITE) Building at the University of Ottawa"
-          onerror="this.style.display='none'"
-        />
-        <figcaption class="media-caption">
-          <span data-en="School of Information Technology and Engineering (SITE), University of Ottawa" data-fr="Pavillon SITE (Génie et technologie de l'information), Université d'Ottawa">School of Information Technology and Engineering (SITE), University of Ottawa</span>
-          <span>Photo: RobCA / Wikimedia Commons</span>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Programs Section -->
-  <section id="programs">
-    <div class="container">
-      <div class="section-header">
-        <div class="eyebrow" data-en="Core Initiatives" data-fr="Initiatives principales">Core Initiatives</div>
-        <h2 data-en="Practical engineering beyond the lecture hall" data-fr="Le génie pratique au-delà de la salle de cours">Practical engineering beyond the lecture hall</h2>
-        <p data-en="Bridging thermodynamics, fluid mechanics, and building science with real-world mechanical infrastructure and Ottawa consulting firms." data-fr="Relier la thermodynamique, la mécanique des fluides et la science du bâtiment aux infrastructures mécaniques réelles et aux firmes de génie-conseil d'Ottawa.">Bridging thermodynamics, fluid mechanics, and building science with real-world mechanical infrastructure and Ottawa consulting firms.</p>
-      </div>
-
-      <div class="programs-grid">
-        <!-- Card 1 -->
-        <article class="card">
-          <img
-            class="card-img"
-            src="https://commons.wikimedia.org/wiki/Special:FilePath/Trane_AquaStream_3G_chiller_(7b).jpg?width=1000"
-            alt="Commercial chiller unit inside a central mechanical plant"
-            onerror="this.style.display='none'"
-          />
-          <div class="card-body">
-            <span class="card-tag" data-en="Field Exposure" data-fr="Visites techniques">Field Exposure</span>
-            <h3 data-en="Mechanical Plant &amp; Building Tours" data-fr="Visites de centrales thermiques et bâtiments">Mechanical Plant &amp; Building Tours</h3>
-            <p data-en="Guided walkthroughs of district energy plants, central chilled-water systems, hospital air-handling rooms, and net-zero campus retrofits across Ottawa." data-fr="Visites guidées de centrales énergétiques de quartier, systèmes d'eau glacée, salles mécaniques hospitalières et projets carboneutres à Ottawa.">Guided walkthroughs of district energy plants, central chilled-water systems, hospital air-handling rooms, and net-zero campus retrofits across Ottawa.</p>
-            <a href="#annual-plan" class="card-link" data-en="View 2026–2027 Schedule →" data-fr="Voir le calendrier 2026–2027 →">View 2026–2027 Schedule →</a>
-          </div>
-        </article>
-
-        <!-- Card 2 -->
-        <article class="card">
-          <img
-            class="card-img"
-            src="https://commons.wikimedia.org/wiki/Special:FilePath/Internship_and_Career_Fair.jpg?width=1000"
-            alt="Engineering students speaking with industry recruiters at a career fair"
-            onerror="this.style.display='none'"
-          />
-          <div class="card-body">
-            <span class="card-tag" data-en="CO-OP &amp; Industry" data-fr="COOP et Industrie">CO-OP &amp; Industry</span>
-            <h3 data-en="Industry Networking &amp; Career Nights" data-fr="Réseautage industriel et soirées carrières">Industry Networking &amp; Career Nights</h3>
-            <p data-en="Direct introductions to MEP consulting engineers, controls specialists, and mechanical contractors through Ottawa Valley Chapter dinners and mentorship speed dating." data-fr="Rencontres directes avec des ingénieurs-conseils MEP, spécialistes en régulation et entrepreneurs mécaniques lors des soupers et séances de mentorat de l'OVC.">Direct introductions to MEP consulting engineers, controls specialists, and mechanical contractors through Ottawa Valley Chapter dinners and mentorship speed dating.</p>
-            <a href="#chapter" class="card-link" data-en="Explore OVC Partnership →" data-fr="Découvrir le partenariat OVC →">Explore OVC Partnership →</a>
-          </div>
-        </article>
-
-        <!-- Card 3 -->
-        <article class="card">
-          <img
-            class="card-img"
-            src="https://commons.wikimedia.org/wiki/Special:FilePath/Drafting_table.jpg?width=1000"
-            alt="Architectural and mechanical engineering drafting workspace"
-            onerror="this.style.display='none'"
-          />
-          <div class="card-body">
-            <span class="card-tag" data-en="Design &amp; Standards" data-fr="Conception et Normes">Design &amp; Standards</span>
-            <h3 data-en="ASHRAE Student Design Competition" data-fr="Concours étudiant de conception ASHRAE">ASHRAE Student Design Competition</h3>
-            <p data-en="Multidisciplinary student teams tackling real HVAC system selection, load calculations, and ASHRAE Standards 55, 62.1, and 90.1 with local P.Eng. advisors." data-fr="Équipes étudiantes multidisciplinaires réalisant des calculs de charges, la sélection de systèmes CVAC et l'application des normes ASHRAE 55, 62.1 et 90.1.">Multidisciplinary student teams tackling real HVAC system selection, load calculations, and ASHRAE Standards 55, 62.1, and 90.1 with local P.Eng. advisors.</p>
-            <a href="https://www.ashrae.org/communities/student-zone/competitions/design-competition" target="_blank" rel="noopener noreferrer" class="card-link" data-en="Official ASHRAE Competition Site ↗" data-fr="Site officiel du concours ASHRAE ↗">Official ASHRAE Competition Site ↗</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Annual Plan -->
-  <section id="annual-plan" class="alt-bg">
-    <div class="container">
-      <div class="section-header">
-        <div class="eyebrow" data-en="2026–2027 Roadmap" data-fr="Feuille de route 2026–2027">2026–2027 Roadmap</div>
-        <h2 data-en="Annual Branch Plan" data-fr="Plan annuel de la section">Annual Branch Plan</h2>
-        <p data-en="Structured milestones for establishing the uOttawa Student Branch and delivering high-value technical programming across the academic year." data-fr="Étapes structurées pour établir la section étudiante uOttawa et offrir une programmation technique tout au long de l'année universitaire.">Structured milestones for establishing the uOttawa Student Branch and delivering high-value technical programming across the academic year.</p>
-      </div>
-
-      <div class="plan-grid">
-        <div class="plan-card">
-          <div class="plan-term" data-en="Term 01 • Fall 2026" data-fr="Trimestre 01 • Automne 2026">Term 01 • Fall 2026</div>
-          <h3 data-en="Charter &amp; Founding Kickoff" data-fr="Charte et lancement fondateur">Charter &amp; Founding Kickoff</h3>
-          <ul class="plan-list">
-            <li data-en="Formalize student branch charter with ASHRAE Ottawa Valley Chapter Student Activities Committee." data-fr="Officialiser la charte étudiante avec le comité des activités étudiantes du chapitre ASHRAE Vallée de l'Outaouais.">Formalize student branch charter with ASHRAE Ottawa Valley Chapter Student Activities Committee.</li>
-            <li data-en="Host campus info session in SITE / Colonel By for Mechanical &amp; Civil students." data-fr="Organiser une séance d'information dans SITE / Colonel By pour les étudiants en génie mécanique et civil.">Host campus info session in SITE / Colonel By for Mechanical &amp; Civil students.</li>
-            <li data-en="Coordinate group student attendance at monthly OVC technical dinner meetings." data-fr="Coordonner la participation étudiante aux soupers techniques mensuels de l'OVC.">Coordinate group student attendance at monthly OVC technical dinner meetings.</li>
-          </ul>
-        </div>
-
-        <div class="plan-card">
-          <div class="plan-term" data-en="Term 02 • Winter 2027" data-fr="Trimestre 02 • Hiver 2027">Term 02 • Winter 2027</div>
-          <h3 data-en="Plant Tours &amp; Mentorship" data-fr="Visites d'usines et mentorat">Plant Tours &amp; Mentorship</h3>
-          <ul class="plan-list">
-            <li data-en="Participate in OVC Mentorship Speed Dating &amp; Student Night (January 2027)." data-fr="Participer au mentorat express et à la soirée étudiante de l'OVC (janvier 2027).">Participate in OVC Mentorship Speed Dating &amp; Student Night (January 2027).</li>
-            <li data-en="Lead technical tour of a central Ottawa chiller/boiler plant or federal facility." data-fr="Diriger une visite technique d'une centrale thermique à Ottawa ou d'une installation fédérale.">Lead technical tour of a central Ottawa chiller/boiler plant or federal facility.</li>
-            <li data-en="Run beginner psychrometrics and HVAC load-calculation workshop on campus." data-fr="Animer un atelier d'initiation à la psychrométrie et au calcul de charges CVAC sur le campus.">Run beginner psychrometrics and HVAC load-calculation workshop on campus.</li>
-          </ul>
-        </div>
-
-        <div class="plan-card">
-          <div class="plan-term" data-en="Term 03 • Spring / Summer 2027" data-fr="Trimestre 03 • Printemps / Été 2027">Term 03 • Spring / Summer 2027</div>
-          <h3 data-en="Design Competition &amp; Expansion" data-fr="Concours de conception et expansion">Design Competition &amp; Expansion</h3>
-          <ul class="plan-list">
-            <li data-en="Submit uOttawa undergraduate entry for the ASHRAE Student Design Competition." data-fr="Soumettre une équipe de premier cycle uOttawa au concours étudiant de conception ASHRAE.">Submit uOttawa undergraduate entry for the ASHRAE Student Design Competition.</li>
-            <li data-en="Connect Summer 2027 CO-OP students with Ottawa MEP and building-science employers." data-fr="Relier les étudiants COOP d'été 2027 aux employeurs MEP et science du bâtiment d'Ottawa.">Connect Summer 2027 CO-OP students with Ottawa MEP and building-science employers.</li>
-            <li data-en="Elect 2027–2028 executive board and expand cross-disciplinary project teams." data-fr="Élire le conseil exécutif 2027–2028 et élargir les équipes de projets interdisciplinaires.">Elect 2027–2028 executive board and expand cross-disciplinary project teams.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Ottawa Valley Chapter -->
-  <section id="chapter">
-    <div class="container">
-      <div class="chapter-box">
-        <div>
-          <div class="eyebrow" data-en="Local Industry Network" data-fr="Réseau industriel local">Local Industry Network</div>
-          <h2 data-en="Backed by the ASHRAE Ottawa Valley Chapter" data-fr="Soutenu par le chapitre ASHRAE Vallée de l'Outaouais">Backed by the ASHRAE Ottawa Valley Chapter</h2>
-          <p data-en="Established in 1952, the ASHRAE Ottawa Valley Chapter supports roughly 500 HVAC&amp;R and building-science professionals across the National Capital Region. Through our branch, uOttawa students gain direct mentorship, subsidized dinner meeting access, and local scholarship pathways." data-fr="Fondé en 1952, le chapitre ASHRAE de la Vallée de l'Outaouais regroupe environ 500 professionnels du CVAC&amp;R et de la science du bâtiment dans la région de la capitale nationale. Grâce à notre section, les étudiants de l'uOttawa bénéficient d'un mentorat direct et d'un accès privilégié aux événements.">Established in 1952, the ASHRAE Ottawa Valley Chapter supports roughly 500 HVAC&amp;R and building-science professionals across the National Capital Region. Through our branch, uOttawa students gain direct mentorship, subsidized dinner meeting access, and local scholarship pathways.</p>
-          <div class="chapter-links">
-            <a href="https://ashrae.ottawa.on.ca/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-en="Ottawa Valley Chapter Website ↗" data-fr="Site du chapitre Vallée de l'Outaouais ↗">Ottawa Valley Chapter Website ↗</a>
-            <a href="https://www.ashrae.org/communities/student-zone" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-en="ASHRAE Student Zone ↗" data-fr="Zone étudiante ASHRAE ↗">ASHRAE Student Zone ↗</a>
-          </div>
-        </div>
-
-        <div class="chapter-highlights">
-          <div class="highlight-row">
-            <span data-en="Local Chapter" data-fr="Chapitre local">Local Chapter</span>
-            <strong>Ottawa Valley (Region II)</strong>
-          </div>
-          <div class="highlight-row">
-            <span data-en="Chapter Student Dues" data-fr="Cotisation étudiante OVC">Chapter Student Dues</span>
-            <strong data-en="Free ($0.00)" data-fr="Gratuit (0,00 $)">Free ($0.00)</strong>
-          </div>
-          <div class="highlight-row">
-            <span data-en="Monthly Meetings" data-fr="Réunions mensuelles">Monthly Meetings</span>
-            <strong data-en="3rd Tuesday (Sept–May)" data-fr="3e mardi (sept.–mai)">3rd Tuesday (Sept–May)</strong>
-          </div>
-          <div class="highlight-row">
-            <span data-en="Student Scholarships" data-fr="Bourses étudiantes">Student Scholarships</span>
-            <strong data-en="ASHRAE Society &amp; OVC Awards" data-fr="Bourses ASHRAE et OVC">ASHRAE Society &amp; OVC Awards</strong>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Founding Executive Team -->
-  <section id="team" class="alt-bg">
-    <div class="container">
-      <div class="section-header">
-        <div class="eyebrow" data-en="Leadership" data-fr="Direction">Leadership</div>
-        <h2 data-en="Founding Executive Team" data-fr="Équipe exécutive fondatrice">Founding Executive Team</h2>
-        <p data-en="uOttawa engineering students organizing technical programming, chapter liaison, and industry outreach." data-fr="Étudiants en génie de l'uOttawa organisant la programmation technique, la liaison avec le chapitre et le rayonnement industriel.">uOttawa engineering students organizing technical programming, chapter liaison, and industry outreach.</p>
-      </div>
-
-      <div class="exec-grid">
-        <div class="exec-card">
-          <div class="exec-avatar">AD</div>
-          <div class="exec-role" data-en="President" data-fr="Président">President</div>
-          <div class="exec-name">Andrew Dudley</div>
-          <div class="exec-desc" data-en="Branch chartering, Ottawa Valley Chapter liaison, and strategic partnerships." data-fr="Charte de la section, liaison avec le chapitre OVC et partenariats stratégiques.">Branch chartering, Ottawa Valley Chapter liaison, and strategic partnerships.</div>
-        </div>
-
-        <div class="exec-card">
-          <div class="exec-avatar">H</div>
-          <div class="exec-role" data-en="VP Communications" data-fr="VP Communications">VP Communications</div>
-          <div class="exec-name">Hayden</div>
-          <div class="exec-desc" data-en="Member newsletters, faculty coordination, and official branch correspondence." data-fr="Infolettres aux membres, coordination facultaire et correspondance officielle.">Member newsletters, faculty coordination, and official branch correspondence.</div>
-        </div>
-
-        <div class="exec-card">
-          <div class="exec-avatar">N</div>
-          <div class="exec-role" data-en="VP Events &amp; Technical Projects" data-fr="VP Événements et Projets">VP Events &amp; Technical Projects</div>
-          <div class="exec-name">Noah</div>
-          <div class="exec-desc" data-en="Mechanical plant tours, CAD/HVAC workshops, and Design Competition logistics." data-fr="Visites d'installations mécaniques, ateliers CAO/CVAC et logistique du concours.">Mechanical plant tours, CAD/HVAC workshops, and Design Competition logistics.</div>
-        </div>
-
-        <div class="exec-card">
-          <div class="exec-avatar">P</div>
-          <div class="exec-role" data-en="VP Finance / Treasurer" data-fr="VP Finances / Trésorier">VP Finance / Treasurer</div>
-          <div class="exec-name">Parker</div>
-          <div class="exec-desc" data-en="Branch budgeting, university club funding, and corporate sponsorship accounts." data-fr="Budget de la section, financement universitaire et gestion des commandites.">Branch budgeting, university club funding, and corporate sponsorship accounts.</div>
-        </div>
-
-        <div class="exec-card">
-          <div class="exec-avatar">K</div>
-          <div class="exec-role" data-en="VP Marketing" data-fr="VP Marketing">VP Marketing</div>
-          <div class="exec-name">Kamil</div>
-          <div class="exec-desc" data-en="Campus outreach, digital presence, event graphics, and student recruitment." data-fr="Rayonnement sur le campus, présence numérique, visuels et recrutement étudiant.">Campus outreach, digital presence, event graphics, and student recruitment.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section id="faq">
-    <div class="container">
-      <div class="section-header">
-        <div class="eyebrow" data-en="Common Questions" data-fr="Questions fréquentes">Common Questions</div>
-        <h2 data-en="Frequently Asked Questions" data-fr="Foire aux questions">Frequently Asked Questions</h2>
-      </div>
-
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary data-en="Who is eligible to join the ASHRAE uOttawa Student Branch?" data-fr="Qui peut rejoindre la section étudiante ASHRAE uOttawa ?">Who is eligible to join the ASHRAE uOttawa Student Branch?</summary>
-          <p data-en="Any undergraduate or graduate student at the University of Ottawa is welcome—including Mechanical, Civil, Electrical, Chemical, and Environmental Engineering students. No prior HVAC&amp;R coursework or thermodynamic background is required." data-fr="Tout étudiant de premier cycle ou des cycles supérieurs de l'Université d'Ottawa est le bienvenu, notamment en génie mécanique, civil, électrique, chimique et environnemental. Aucune expérience préalable en CVAC&amp;R n'est requise.">Any undergraduate or graduate student at the University of Ottawa is welcome—including Mechanical, Civil, Electrical, Chemical, and Environmental Engineering students. No prior HVAC&amp;R coursework or thermodynamic background is required.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary data-en="How much does it cost to participate?" data-fr="Combien coûte la participation ?">How much does it cost to participate?</summary>
-          <p data-en="Joining the uOttawa Student Branch and attending campus workshops is completely free. Local ASHRAE Ottawa Valley Chapter student membership is also $0, and full international ASHRAE Society Student Membership is available at a discounted student rate (~$25 USD/year) with access to ASHRAE Handbooks and scholarship applications." data-fr="L'adhésion à la section étudiante uOttawa et la participation aux ateliers sur le campus sont entièrement gratuites. L'adhésion étudiante locale au chapitre ASHRAE Vallée de l'Outaouais est également de 0 $, et l'adhésion internationale ASHRAE est offerte à tarif étudiant réduit.">Joining the uOttawa Student Branch and attending campus workshops is completely free. Local ASHRAE Ottawa Valley Chapter student membership is also $0, and full international ASHRAE Society Student Membership is available at a discounted student rate (~$25 USD/year) with access to ASHRAE Handbooks and scholarship applications.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary data-en="How does ASHRAE support CO-OP and full-time engineering careers?" data-fr="Comment l'ASHRAE aide-t-elle pour les stages COOP et les carrières en génie ?">How does ASHRAE support CO-OP and full-time engineering careers?</summary>
-          <p data-en="Ottawa has a large concentration of building-systems consulting firms, federal facilities engineering teams, controls contractors, and equipment representatives. Attending monthly OVC dinner sessions, plant tours, and mentorship nights puts you directly in front of hiring managers and P.Eng. mentors." data-fr="Ottawa compte une forte concentration de firmes de génie-conseil du bâtiment, d'équipes d'ingénierie fédérales et d'entrepreneurs en régulation. Les soupers mensuels de l'OVC, les visites d'installations et les soirées de mentorat vous mettent directement en contact avec les gestionnaires d'embauche.">Ottawa has a large concentration of building-systems consulting firms, federal facilities engineering teams, controls contractors, and equipment representatives. Attending monthly OVC dinner sessions, plant tours, and mentorship nights puts you directly in front of hiring managers and P.Eng. mentors.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary data-en="How can engineering firms sponsor or host a tour for the branch?" data-fr="Comment les firmes d'ingénierie peuvent-elles commanditer ou accueillir une visite ?">How can engineering firms sponsor or host a tour for the branch?</summary>
-          <p data-en="We partner with Ottawa-area consulting firms, contractors, and manufacturers for mechanical room tours, lunch-and-learn technical talks, design competition mentorship, and student travel sponsorships. Reach out directly to ashraeuottawa@gmail.com to coordinate with our executive team." data-fr="Nous collaborons avec les firmes-conseils, entrepreneurs et manufacturiers de la région d'Ottawa pour des visites de salles mécaniques, conférences midi et mentorat. Écrivez directement à ashraeuottawa@gmail.com pour coordonner avec notre équipe.">We partner with Ottawa-area consulting firms, contractors, and manufacturers for mechanical room tours, lunch-and-learn technical talks, design competition mentorship, and student travel sponsorships. Reach out directly to ashraeuottawa@gmail.com to coordinate with our executive team.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact">
-    <div class="container">
-      <div class="contact-panel">
-        <div class="contact-copy">
-          <div class="eyebrow" data-en="Get in Touch" data-fr="Nous joindre">Get in Touch</div>
-          <h2 data-en="Connect with ASHRAE uOttawa" data-fr="Communiquer avec ASHRAE uOttawa">Connect with ASHRAE uOttawa</h2>
-          <p data-en="Interested in joining the founding student cohort, attending our next Ottawa Valley Chapter meeting, or hosting a technical tour? Send us a direct email or follow our branch updates." data-fr="Vous souhaitez rejoindre la cohorte étudiante fondatrice, assister à la prochaine rencontre du chapitre ou organiser une visite technique ? Envoyez-nous un courriel direct ou suivez nos actualités.">Interested in joining the founding student cohort, attending our next Ottawa Valley Chapter meeting, or hosting a technical tour? Send us a direct email or follow our branch updates.</p>
-        </div>
-
-        <div class="contact-actions">
-          <a href="mailto:ashraeuottawa@gmail.com?subject=ASHRAE%20uOttawa%20Inquiry" class="btn btn-primary" data-en="Email ashraeuottawa@gmail.com" data-fr="Écrire à ashraeuottawa@gmail.com">Email ashraeuottawa@gmail.com</a>
-          <button type="button" class="btn btn-outline" id="copy-email-btn" onclick="copyEmail()" data-en="Copy Email Address" data-fr="Copier l'adresse courriel">Copy Email Address</button>
-          <div class="social-row">
-            <a href="https://www.instagram.com/ashraeuottawa/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-            <a href="https://www.linkedin.com/company/ashrae-uottawa/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container footer-grid">
-      <div>
-        <strong style="color: var(--ink-primary);">ASHRAE University of Ottawa Student Branch</strong><br />
-        <span data-en="Faculty of Engineering • 161 Louis-Pasteur Private, Ottawa, ON" data-fr="Faculté de génie • 161, rue Louis-Pasteur Privé, Ottawa, ON">Faculty of Engineering • 161 Louis-Pasteur Private, Ottawa, ON</span><br />
-        <span>Contact: <a href="mailto:ashraeuottawa@gmail.com" style="color: var(--garnet); font-weight: 500;">ashraeuottawa@gmail.com</a></span>
-      </div>
-
-      <div class="footer-credits">
-        <p data-en="Photography credits via Wikimedia Commons: uOttawa SITE Building (RobCA, Public Domain); Trane AquaStream 3G Chiller (Wikimedia Commons); Engineering Internship &amp; Career Fair (UNT College of Engineering); Drafting Table (User:Gaf.arq, CC BY-SA 2.0)." data-fr="Crédits photographiques via Wikimedia Commons : Pavillon SITE uOttawa (RobCA, domaine public) ; Refroidisseur Trane AquaStream 3G (Wikimedia Commons) ; Salon des stages et carrières (UNT College of Engineering) ; Table à dessin (User:Gaf.arq, CC BY-SA 2.0).">Photography credits via Wikimedia Commons: uOttawa SITE Building (RobCA, Public Domain); Trane AquaStream 3G Chiller (Wikimedia Commons); Engineering Internship &amp; Career Fair (UNT College of Engineering); Drafting Table (User:Gaf.arq, CC BY-SA 2.0).</p>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    let currentLang = 'en';
-
-    function setLang(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-      document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
-
-      document.querySelectorAll('[data-en]').forEach((el) => {
-        const text = el.getAttribute(`data-${lang}`);
-        if (text) {
-          el.innerHTML = text;
-        }
-      });
-    }
-
-    function copyEmail() {
-      const email = 'ashraeuottawa@gmail.com';
-      navigator.clipboard.writeText(email).then(() => {
-        const btn = document.getElementById('copy-email-btn');
-        btn.textContent = currentLang === 'fr' ? 'Copié !' : 'Copied!';
-        setTimeout(() => {
-          btn.textContent = currentLang === 'fr' ? "Copier l'adresse courriel" : 'Copy Email Address';
-        }, 2000);
-      });
-    }
-  </script>
-</body>
-</html>
